@@ -1,0 +1,22 @@
+name: Bug
+description: Something is shown wrong or crashes.
+labels: [bug]
+body:
+  - type: textarea
+    id: input
+    attributes:
+      label: What did you run?
+      description: The command, and the smallest expression or record that shows the problem. Leave out anything private.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect, and what happened?
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      placeholder: agentwatch --version, your system and terminal

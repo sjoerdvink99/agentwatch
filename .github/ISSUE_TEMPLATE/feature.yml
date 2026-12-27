@@ -1,0 +1,11 @@
+name: Feature
+description: A new trace format, pattern or command.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What do you want to see or do?
+      description: For a trace format, link its documentation and attach a real-shaped record.
+    validations:
+      required: true

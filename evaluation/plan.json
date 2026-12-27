@@ -1,0 +1,130 @@
+{
+  "source": "https://huggingface.co/datasets/nebius/SWE-rebench-leaderboard-trajectories/resolve/main/data/python_spring2026",
+  "shards": 37,
+  "configurations": {
+    "opus-4.6": "swelike-py/claude-opus-4-6-tools-2026",
+    "opus-4.7": "swelike-py/claude-opus-4-7-tools-2026",
+    "opus-4.8": "swelike-py/claude-opus-4-8-tools-2026",
+    "opus-5": "swelike-py/claude-opus-5-high-tools-2026",
+    "gpt-5.4": "swelike-py/gpt-54-2026-03-05-medium-tools-2026",
+    "gpt-5.5": "swelike-py/gpt-55-2026-04-23-medium-tools-2026",
+    "gpt-5.6-sol": "swelike-py/gpt-56-sol-medium-tools-2026",
+    "glm-4.7": "swelike-py/glm-47-tools-no-demo",
+    "glm-5.1": "swelike-py/glm-51-tools-no-demo",
+    "glm-5.2": "swelike-py/glm-52-fix",
+    "claude-code-opus-4.7": "claude-code-cli/claude-opus-4-7",
+    "claude-code-opus-4.8-low": "claude-code-cli/claude-opus-4-8/effort-low",
+    "claude-code-opus-4.8-high": "claude-code-cli/claude-opus-4-8/effort-high",
+    "claude-code-opus-4.8-xhigh": "claude-code-cli/claude-opus-4-8/effort-xhigh",
+    "opus-4.8-xhigh": "swelike-py/claude-opus-4-8-xhigh-tools-2026",
+    "codex-gpt-5.5": "codex-cli/gpt-5.5",
+    "mimo-v2.5-pro": "swelike-py/mimo-v2.5-pro",
+    "mimo-v2.5-pro-again": "swelike-py/glm-52",
+    "deepseek-v4-pro": "swelike-py/deepseek-v4-pro-tools-no-demo",
+    "deepseek-v4-pro-again": "swelike-py/ds-v4-pro-or"
+  },
+  "comparisons": [
+    {
+      "change": "model",
+      "before": "opus-4.6",
+      "after": "opus-4.7"
+    },
+    {
+      "change": "model",
+      "before": "opus-4.7",
+      "after": "opus-4.8"
+    },
+    {
+      "change": "model",
+      "before": "opus-4.8",
+      "after": "opus-5"
+    },
+    {
+      "change": "model",
+      "before": "gpt-5.4",
+      "after": "gpt-5.5"
+    },
+    {
+      "change": "model",
+      "before": "gpt-5.5",
+      "after": "gpt-5.6-sol"
+    },
+    {
+      "change": "model",
+      "before": "glm-4.7",
+      "after": "glm-5.1"
+    },
+    {
+      "change": "model",
+      "before": "glm-5.1",
+      "after": "glm-5.2"
+    },
+    {
+      "change": "harness",
+      "before": "opus-4.7",
+      "after": "claude-code-opus-4.7"
+    },
+    {
+      "change": "harness",
+      "before": "opus-4.8-xhigh",
+      "after": "claude-code-opus-4.8-xhigh"
+    },
+    {
+      "change": "harness",
+      "before": "gpt-5.5",
+      "after": "codex-gpt-5.5"
+    },
+    {
+      "change": "effort",
+      "before": "claude-code-opus-4.8-low",
+      "after": "claude-code-opus-4.8-high"
+    },
+    {
+      "change": "nothing",
+      "before": "mimo-v2.5-pro",
+      "after": "mimo-v2.5-pro-again"
+    },
+    {
+      "change": "provider",
+      "before": "deepseek-v4-pro",
+      "after": "deepseek-v4-pro-again"
+    }
+  ],
+  "splits": [
+    "opus-4.6",
+    "opus-4.7",
+    "opus-4.8",
+    "opus-5",
+    "gpt-5.4",
+    "gpt-5.5",
+    "gpt-5.6-sol",
+    "glm-4.7",
+    "glm-5.1",
+    "glm-5.2",
+    "claude-code-opus-4.7",
+    "opus-4.8-xhigh",
+    "codex-gpt-5.5",
+    "mimo-v2.5-pro",
+    "mimo-v2.5-pro-again",
+    "deepseek-v4-pro",
+    "deepseek-v4-pro-again"
+  ],
+  "samples": [
+    {
+      "before": "opus-4.6",
+      "after": "opus-4.7"
+    },
+    {
+      "before": "opus-4.7",
+      "after": "claude-code-opus-4.7"
+    },
+    {
+      "before": "gpt-5.4",
+      "after": "gpt-5.5"
+    }
+  ],
+  "tracked": {
+    "configurations": ["opus-4.6", "opus-4.7", "opus-4.8", "opus-5", "claude-code-opus-4.7"],
+    "patterns": ["edit!", "tool.edit! | tool.replace! | tool.open! | tool.goto! | tool.create!"]
+  }
+}

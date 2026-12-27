@@ -1,0 +1,32 @@
+[
+  {
+    "name": "collision",
+    "meaning": "agents change one file at the same time",
+    "pattern": "agent{ edit@$f | document@$f }[2,]"
+  },
+  {
+    "name": "broken",
+    "meaning": "the agent stopped while its last test failed",
+    "pattern": "test! -> ...~test -> model -> end"
+  },
+  {
+    "name": "untested",
+    "meaning": "the agent changed code and stopped without a test",
+    "pattern": "edit -> ...~test -> model -> end"
+  },
+  {
+    "name": "loop",
+    "meaning": "the agent edits one file and fails its test, three times in a row",
+    "pattern": "(edit@$f -> ...~test -> test! -> ...~edit){3,}"
+  },
+  {
+    "name": "retry",
+    "meaning": "the agent repeats what just failed",
+    "pattern": "tool.$x@$f! -> model -> tool.$x@$f!"
+  },
+  {
+    "name": "streak",
+    "meaning": "the agent fails three times in a row",
+    "pattern": "(tool! -> model){3,}"
+  }
+]

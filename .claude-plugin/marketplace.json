@@ -1,0 +1,12 @@
+{
+  "name": "agentwatch",
+  "description": "See what changes in how an agent works when its model or harness changes, in a grammar of agent processes.",
+  "owner": { "name": "Sjoerd Vink" },
+  "plugins": [
+    {
+      "name": "agentwatch",
+      "source": "./plugin",
+      "description": "Compare runs of agents before and after a new model or harness, and see what changed in how they work."
+    }
+  ]
+}

@@ -1,0 +1,436 @@
+{
+  "valid": [
+    {
+      "name": "steps that name the file they touch",
+      "trace": {
+        "run": "session",
+        "actor": "kind",
+        "name": "tool",
+        "resource": "file",
+        "failed": "error"
+      },
+      "input": [
+        {
+          "session": "s1",
+          "kind": "llm"
+        },
+        {
+          "session": "s1",
+          "kind": "tool",
+          "tool": "read",
+          "file": "src/app.ts"
+        },
+        {
+          "session": "s1",
+          "kind": "llm"
+        },
+        {
+          "session": "s1",
+          "kind": "tool",
+          "tool": "edit",
+          "file": "src/app.ts",
+          "error": true
+        },
+        {
+          "session": "s1",
+          "kind": "tool",
+          "tool": "edit",
+          "file": "$tmp"
+        },
+        {
+          "session": "s1",
+          "kind": "tool",
+          "tool": "test",
+          "file": ""
+        }
+      ],
+      "expected": [
+        {
+          "id": "s1",
+          "process": "model -> tool.read@\"src/app.ts\" -> model -> tool.edit@\"src/app.ts\"! -> tool.edit@\"./$tmp\" -> tool.test"
+        }
+      ]
+    },
+    {
+      "name": "event log with an actor vocabulary",
+      "trace": {
+        "run": "session",
+        "actor": {
+          "field": "kind",
+          "map": {
+            "tool_call": "tool",
+            "noise": null
+          }
+        },
+        "name": "tool",
+        "start": "t",
+        "failed": "error"
+      },
+      "input": [
+        {
+          "session": "s1",
+          "kind": "LLM",
+          "t": 0
+        },
+        {
+          "session": "s1",
+          "kind": "tool_call",
+          "tool": "search",
+          "t": 1
+        },
+        {
+          "session": "s1",
+          "kind": "noise",
+          "t": 1.5
+        },
+        {
+          "session": "s1",
+          "kind": "LLM",
+          "t": 2
+        },
+        {
+          "session": "s2",
+          "kind": "llm",
+          "t": 0
+        },
+        {
+          "session": "s2",
+          "kind": "tool_call",
+          "tool": "fetch",
+          "t": 1,
+          "error": "timeout"
+        },
+        {
+          "session": "s2",
+          "kind": "unknown",
+          "t": 2
+        },
+        {
+          "session": "s2",
+          "kind": "chat",
+          "t": 3
+        },
+        {
+          "session": "s2",
+          "t": 4
+        }
+      ],
+      "expected": [
+        {
+          "id": "s1",
+          "process": "model -> tool.search -> model",
+          "time": [
+            [0, 0],
+            [1, 1],
+            [2, 2]
+          ]
+        },
+        {
+          "id": "s2",
+          "process": "model -> tool.fetch! -> model"
+        }
+      ]
+    },
+    {
+      "name": "sub-agents nest under their parent step",
+      "trace": {
+        "step": "id",
+        "parent": "parent",
+        "actor": "kind",
+        "name": "name"
+      },
+      "input": [
+        {
+          "id": "1",
+          "kind": "model",
+          "name": "plan"
+        },
+        {
+          "id": "2",
+          "kind": "agent",
+          "name": "worker"
+        },
+        {
+          "id": "3",
+          "parent": "2",
+          "kind": "model"
+        },
+        {
+          "id": "4",
+          "parent": "2",
+          "kind": "tool.search"
+        },
+        {
+          "id": "5",
+          "kind": "human",
+          "name": "approve"
+        }
+      ],
+      "expected": [
+        {
+          "id": "0",
+          "process": "model.plan -> agent.worker{ model -> tool.search } -> human.approve"
+        }
+      ]
+    },
+    {
+      "name": "dotted fields reach into nested objects and keep dotted keys",
+      "trace": {
+        "run": "run.id",
+        "actor": "attributes.gen_ai.operation.name",
+        "name": "attributes.gen_ai.tool.name",
+        "failed": "result.error"
+      },
+      "input": [
+        {
+          "run": {
+            "id": 7
+          },
+          "attributes": {
+            "gen_ai.operation.name": "chat"
+          }
+        },
+        {
+          "run": {
+            "id": 7
+          },
+          "attributes": {
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.tool.name": "read file"
+          },
+          "result": {
+            "error": true
+          }
+        },
+        {
+          "run": {
+            "id": 7
+          },
+          "attributes": {
+            "gen_ai.operation.name": "retrieval"
+          }
+        }
+      ],
+      "expected": [
+        {
+          "id": "7",
+          "process": "model -> tool.\"read file\"! -> tool.retrieve"
+        }
+      ]
+    },
+    {
+      "name": "step names renamed into categories",
+      "trace": {
+        "run": "session",
+        "actor": "kind",
+        "name": {
+          "field": "tool",
+          "map": {
+            "open": "look",
+            "goto": "look",
+            "search_dir": "search",
+            "edit": "change",
+            "rm": null
+          }
+        }
+      },
+      "input": [
+        {
+          "session": "s1",
+          "kind": "llm"
+        },
+        {
+          "session": "s1",
+          "kind": "tool",
+          "tool": "open"
+        },
+        {
+          "session": "s1",
+          "kind": "llm"
+        },
+        {
+          "session": "s1",
+          "kind": "tool",
+          "tool": "goto"
+        },
+        {
+          "session": "s1",
+          "kind": "llm"
+        },
+        {
+          "session": "s1",
+          "kind": "tool",
+          "tool": "edit"
+        },
+        {
+          "session": "s1",
+          "kind": "llm"
+        },
+        {
+          "session": "s1",
+          "kind": "tool",
+          "tool": "rm"
+        },
+        {
+          "session": "s1",
+          "kind": "tool",
+          "tool": "pytest"
+        }
+      ],
+      "expected": [
+        {
+          "id": "s1",
+          "process": "(model -> tool.look){2} -> model -> tool.change -> model -> tool -> tool.pytest"
+        }
+      ]
+    },
+    {
+      "name": "channels as objects without a map, and a path into a field that is no object",
+      "trace": {
+        "actor": {
+          "field": "type"
+        },
+        "name": {
+          "field": "tool.name"
+        }
+      },
+      "input": [
+        {
+          "type": "model",
+          "tool": "none"
+        },
+        {
+          "type": "tool",
+          "tool": {
+            "name": "search"
+          }
+        }
+      ],
+      "expected": [
+        {
+          "id": "0",
+          "process": "model -> tool.search"
+        }
+      ]
+    }
+  ],
+  "invalid": [
+    {
+      "trace": "session",
+      "reason": "a mapping is an object"
+    },
+    {
+      "trace": {
+        "colour": "kind"
+      },
+      "reason": "unknown channel"
+    },
+    {
+      "trace": {
+        "run": "session"
+      },
+      "reason": "a step channel needs actor"
+    },
+    {
+      "trace": {
+        "actor": ""
+      },
+      "reason": "an empty field name"
+    },
+    {
+      "trace": {
+        "actor": 3
+      },
+      "reason": "a field is a string"
+    },
+    {
+      "trace": {
+        "actor": {
+          "field": "kind",
+          "map": {
+            "llm": "robot"
+          }
+        }
+      },
+      "reason": "an unknown actor"
+    },
+    {
+      "trace": {
+        "actor": {
+          "field": "kind",
+          "map": ["model"]
+        }
+      },
+      "reason": "a map is an object"
+    },
+    {
+      "trace": {
+        "actor": {
+          "field": "kind",
+          "scale": {}
+        }
+      },
+      "reason": "an unknown channel option"
+    },
+    {
+      "trace": {
+        "actor": "kind",
+        "failed": {
+          "field": "status"
+        }
+      },
+      "reason": "failed needs equal"
+    },
+    {
+      "trace": {
+        "actor": "kind",
+        "failed": {
+          "field": "status",
+          "equal": [1]
+        }
+      },
+      "reason": "equal is a value"
+    },
+    {
+      "trace": {
+        "actor": "kind",
+        "start": {
+          "field": "t",
+          "unit": "minutes"
+        }
+      },
+      "reason": "an unknown unit"
+    },
+    {
+      "trace": {
+        "actor": "kind",
+        "end": {
+          "unit": "ms"
+        }
+      },
+      "reason": "a channel object needs a field"
+    },
+    {
+      "trace": {
+        "actor": "kind",
+        "name": {
+          "field": "tool",
+          "map": {
+            "open": " "
+          }
+        }
+      },
+      "reason": "a renamed step needs a name"
+    },
+    {
+      "trace": {
+        "actor": "kind",
+        "name": {
+          "field": "tool",
+          "map": ["look"]
+        }
+      },
+      "reason": "a name map is an object"
+    }
+  ]
+}

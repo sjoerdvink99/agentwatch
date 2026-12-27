@@ -1,0 +1,10 @@
+{
+  "name": "agentwatch",
+  "description": "Compare runs of agents before and after a new model or harness, and see what changed in how they work.",
+  "author": {
+    "name": "Sjoerd Vink"
+  },
+  "homepage": "https://github.com/sjoerdvink99/agentwatch#readme",
+  "repository": "https://github.com/sjoerdvink99/agentwatch",
+  "license": "MIT"
+}

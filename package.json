@@ -1,0 +1,67 @@
+{
+  "name": "agentwatch",
+  "version": "0.2.1",
+  "description": "See what changes in how an agent works when its model or harness changes, in a grammar of agent processes.",
+  "license": "MIT",
+  "author": "Sjoerd Vink",
+  "homepage": "https://github.com/sjoerdvink99/agentwatch#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sjoerdvink99/agentwatch.git"
+  },
+  "bugs": "https://github.com/sjoerdvink99/agentwatch/issues",
+  "type": "module",
+  "keywords": [
+    "agents",
+    "claude-code",
+    "codex",
+    "cli",
+    "visualization",
+    "evaluation",
+    "harness",
+    "llm",
+    "traces",
+    "opentelemetry",
+    "grammar"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "agentwatch": "./dist/main.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "vitest run --coverage",
+    "lint": "tsc --noEmit && eslint . && prettier --check .",
+    "format": "prettier --write .",
+    "check": "npm run lint && npm test && npm run build",
+    "prepack": "npm run build",
+    "fetch": "jiti evaluation/fetch.ts",
+    "evaluate": "jiti evaluation/evaluate.ts && prettier --write evaluation/results.json"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "@types/node": "^22.0.0",
+    "@vitest/coverage-v8": "^4.1.12",
+    "esbuild": "^0.25.12",
+    "eslint": "^9.39.5",
+    "happy-dom": "^21.0.4",
+    "hyparquet": "^1.35.3",
+    "hyparquet-compressors": "^1.1.5",
+    "jiti": "^2.7.0",
+    "prettier": "^3.10.1",
+    "typescript": "^5.6.0",
+    "typescript-eslint": "^8.72.2",
+    "vitest": "^4.1.12"
+  }
+}

@@ -1,0 +1,12 @@
+These runs are derived from SWE-rebench Leaderboard Trajectories by Nebius,
+licensed under CC BY 4.0, https://creativecommons.org/licenses/by/4.0/.
+
+They cover 110 tasks. Files that start with claude-code or codex ran in that
+harness, and all others in the scaffold of the leaderboard. Files that end in
+-again are a second set of runs of the same model, for deepseek-v4-pro through
+another provider. evaluation/plan.json maps each file to its configuration in
+the dataset.
+
+They keep the structure of each run (who acted, which tool, which file or which
+command without its arguments, and whether it failed) and whether the task was
+solved, and none of the text. npm run fetch builds them from the dataset.
